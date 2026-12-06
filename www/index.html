@@ -9,24 +9,69 @@
 </head>
 <body>
 
-  <main class="tela-principal">
+<header class="cabecalho">
+  <div class="marca">
+    <svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="25" width="120" height="90" rx="14" fill="white"/>
+      <path d="M30 25 L52 8 L132 8 L142 25" fill="white"/>
+      <circle cx="135" cy="105" r="39" fill="#008F32" stroke="white" stroke-width="7"/>
+      <text x="135" y="119" text-anchor="middle"
+        font-size="48" font-weight="bold" fill="white">$</text>
+    </svg>
+  </div>
+</header>
 
-    <header class="cabecalho">
-      <div class="marca">
-        <svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg">
-          <rect x="20" y="25" width="120" height="90" rx="14" fill="white"/>
-          <path d="M30 25 L52 8 L132 8 L142 25" fill="white"/>
-          <circle cx="135" cy="105" r="39" fill="#008F32" stroke="white" stroke-width="7"/>
-          <text x="135" y="119" text-anchor="middle"
-            font-size="48" font-weight="bold" fill="white">$</text>
-        </svg>
-      </div>
-    </header>
+<main id="inicio" class="conteudo">
+  <button class="atalho" onclick="abrirDespesas()">
+    <span class="icone">📅</span>
+    <span>
+      <strong>Despesas Fixas</strong>
+      <small>Contas mensais</small>
+    </span>
+    <span class="seta">›</span>
+  </button>
+</main>
 
-    <section class="conteudo">
-    </section>
+<section id="telaDespesas" class="secao escondido">
+  <button class="voltar" onclick="voltarInicio()">← Voltar</button>
 
-  </main>
+  <h2>Despesas Fixas</h2>
+  <p class="subtitulo">Organize suas contas e vencimentos.</p>
 
+  <div class="total">
+    <small>Total de despesas cadastradas</small>
+    <strong id="totalDespesas">R$ 0,00</strong>
+  </div>
+
+  <button class="botao-adicionar" onclick="mostrarFormulario()">
+    + Adicionar despesa
+  </button>
+
+  <form id="formDespesa" class="formulario escondido">
+    <label>Nome da despesa</label>
+    <input id="nome" type="text" placeholder="Ex: Aluguel" required>
+
+    <label>Valor da despesa (R$)</label>
+    <input id="valor" type="number" min="0.01" step="0.01"
+      placeholder="Ex: 800,00" required>
+
+    <label>Data de vencimento</label>
+    <input id="vencimento" type="date" required>
+
+    <label class="repetir">
+      <input id="recorrente" type="checkbox" checked>
+      Repetir todos os meses
+    </label>
+
+    <button type="submit" class="botao-salvar">Salvar despesa</button>
+    <button type="button" class="botao-cancelar"
+      onclick="esconderFormulario()">Cancelar</button>
+  </form>
+
+  <h3>Minhas contas</h3>
+  <div id="listaDespesas"></div>
+</section>
+
+<script src="js/app.js"></script>
 </body>
 </html>
