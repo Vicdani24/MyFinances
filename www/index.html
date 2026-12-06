@@ -22,6 +22,7 @@
 </header>
 
 <main id="inicio" class="conteudo">
+
   <button class="atalho" onclick="abrirDespesas()">
     <span class="icone">📅</span>
     <span>
@@ -30,6 +31,16 @@
     </span>
     <span class="seta">›</span>
   </button>
+
+  <button class="atalho" onclick="abrirCartoes()">
+    <span class="icone">💳</span>
+    <span>
+      <strong>Cartões de Crédito</strong>
+      <small>Gerencie seus cartões e faturas</small>
+    </span>
+    <span class="seta">›</span>
+  </button>
+
 </main>
 
 <section id="telaDespesas" class="secao escondido">
@@ -70,6 +81,54 @@
 
   <h3>Minhas contas</h3>
   <div id="listaDespesas"></div>
+</section>
+
+<section id="telaCartoes" class="secao escondido">
+  <button class="voltar" onclick="voltarInicio()">← Voltar</button>
+
+  <h2>Cartões de Crédito</h2>
+  <p class="subtitulo">Controle seus limites e faturas.</p>
+
+  <div class="total">
+    <small>Limite total dos cartões</small>
+    <strong id="limiteGeral">R$ 0,00</strong>
+  </div>
+
+  <button class="botao-adicionar" onclick="mostrarFormularioCartao()">
+    + Adicionar cartão
+  </button>
+
+  <form id="formCartao" class="formulario escondido">
+    <label>Banco ou instituição</label>
+    <input id="banco" type="text" placeholder="Ex: Nubank" required>
+
+    <label>Nome do cartão</label>
+    <input id="nomeCartao" type="text"
+      placeholder="Ex: Cartão principal" required>
+
+    <label>Limite total (R$)</label>
+    <input id="limite" type="number" min="0.01" step="0.01"
+      placeholder="Ex: 2500,00" required>
+
+    <label>Valor da fatura atual (R$)</label>
+    <input id="fatura" type="number" min="0" step="0.01"
+      placeholder="Ex: 650,00" value="0" required>
+
+    <label>Dia de fechamento</label>
+    <input id="fechamento" type="number" min="1" max="31"
+      placeholder="Ex: 5" required>
+
+    <label>Dia de vencimento</label>
+    <input id="diaVencimento" type="number" min="1" max="31"
+      placeholder="Ex: 12" required>
+
+    <button type="submit" class="botao-salvar">Salvar cartão</button>
+    <button type="button" class="botao-cancelar"
+      onclick="esconderFormularioCartao()">Cancelar</button>
+  </form>
+
+  <h3>Meus cartões</h3>
+  <div id="listaCartoes"></div>
 </section>
 
 <script src="js/app.js"></script>

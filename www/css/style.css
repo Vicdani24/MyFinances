@@ -43,6 +43,7 @@ body {
   border: 1px solid #e5e5e5;
   border-radius: 14px;
   padding: 18px;
+  margin-bottom: 13px;
   text-align: left;
   color: #222;
 }
@@ -189,6 +190,69 @@ body {
   border-radius: 7px;
   background: #ffecec;
   color: #c62828;
+}
+
+.cartao {
+  background: linear-gradient(135deg, #00A83D, #006D2A);
+  color: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 17px;
+}
+
+.cartao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.cartao-nome {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.cartao-limite {
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.cartao small {
+  opacity: 0.85;
+}
+
+.cartao-dados {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #ffffff55;
+}
+
+.cartao-dados div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cartao-acoes {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 13px;
+  margin-top: -17px;
+  margin-bottom: 17px;
+}
+
+.cartao-acoes button {
+  margin-right: 8px;
+}
+
+.disponivel {
+  color: #008f32;
+  font-weight: bold;
 }
 
 .escondido {
