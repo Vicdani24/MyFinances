@@ -20,11 +20,15 @@ function salvarCartoes() {
 }
 
 function mostrarTela(id) {
-  ["inicio", "telaDespesas", "telaCartoes"].forEach(tela => {
-    document.getElementById(tela).classList.add("escondido");
+  document.querySelectorAll("main, section").forEach(tela => {
+    tela.classList.add("escondido");
   });
 
-  document.getElementById(id).classList.remove("escondido");
+  const destino = document.getElementById(id);
+
+  if (destino) {
+    destino.classList.remove("escondido");
+  }
 }
 
 function abrirDespesas() {

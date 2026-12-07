@@ -61,6 +61,16 @@
   <span class="seta">›</span>
 </button>
 
+
+<button class="atalho" onclick="abrirCarteira()">
+  <span class="icone">💰</span>
+  <span>
+    <strong>Entradas e Carteira</strong>
+    <small>Controle seu dinheiro e seu saldo</small>
+  </span>
+  <span class="seta">›</span>
+</button>
+
 </main>
 
 <section id="telaDespesas" class="secao escondido">
@@ -280,8 +290,70 @@
   <h3>Histórico de despesas</h3>
   <div id="listaDespesasDiarias"></div>
 </section>
+
+<section id="telaCarteira" class="tela escondido">
+  <button class="voltar" onclick="voltarInicio()">← Voltar</button>
+
+  <h2>Entradas e Carteira</h2>
+  <p class="subtitulo">Acompanhe seu dinheiro mês a mês.</p>
+
+  <label>Consultar mês</label>
+  <input id="mesCarteira" type="month">
+
+  <div class="carteira-resumo">
+    <div class="carteira-card">
+      <small>Total que entrou</small>
+      <strong id="totalEntradasMes">R$ 0,00</strong>
+    </div>
+
+    <div class="carteira-card">
+      <small>Saldo restante</small>
+      <strong id="saldoCarteiraMes">R$ 0,00</strong>
+    </div>
+  </div>
+
+  <button class="botao-adicionar" onclick="mostrarFormEntrada()">
+    + Adicionar entrada
+  </button>
+
+  <form id="formEntrada" class="formulario escondido">
+    <h3>Nova entrada</h3>
+
+    <label>Descrição</label>
+    <input id="descricaoEntrada" type="text"
+      placeholder="Ex: Salário da esposa" required>
+
+    <label>Valor (R$)</label>
+    <input id="valorEntrada" type="number"
+      min="0.01" step="0.01" placeholder="Ex: 2.000,00" required>
+
+    <label>Data do recebimento</label>
+    <input id="dataEntrada" type="date" required>
+
+    <button class="botao-salvar" type="submit">Salvar entrada</button>
+    <button class="botao-cancelar" type="button"
+      onclick="fecharFormEntrada()">Cancelar</button>
+  </form>
+
+  <h3>Entradas do mês</h3>
+  <div id="listaEntradas"></div>
+
+  <h3>Resumo das despesas</h3>
+  <div class="carteira-despesas">
+    <div>
+      <span>Despesas diárias</span>
+      <strong id="despesasDiariasMes">R$ 0,00</strong>
+    </div>
+    <div>
+      <span>Despesas fixas</span>
+      <strong id="despesasFixasMes">R$ 0,00</strong>
+    </div>
+  </div>
+</section>
+
 <script src="js/app.js"></script>
 <script src="js/cofres.js"></script>
 <script src="js/despesas-diarias.js"></script>
+<script src="js/carteira.js"></script>
 </body>
 </html>
