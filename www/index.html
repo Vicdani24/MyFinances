@@ -51,6 +51,16 @@
     <span class="seta">›</span>
   </button>
 
+
+<button class="atalho" onclick="abrirDespesasDiarias()">
+  <span class="icone">🛒</span>
+  <span>
+    <strong>Despesas Diárias</strong>
+    <small>Registre seus gastos do dia a dia</small>
+  </span>
+  <span class="seta">›</span>
+</button>
+
 </main>
 
 <section id="telaDespesas" class="secao escondido">
@@ -211,7 +221,67 @@
   </div>
 </section>
 
+
+<section id="telaDespesasDiarias" class="tela escondido">
+  <button class="voltar" onclick="voltarInicio()">← Voltar</button>
+  <h2>Despesas Diárias</h2>
+
+  <div class="total">
+    <small>Total de despesas</small>
+    <strong id="totalDespesasDiarias">R$ 0,00</strong>
+  </div>
+
+  <button class="botao-adicionar" onclick="mostrarFormDespesaDiaria()">
+    + Adicionar despesa
+  </button>
+
+  <form id="formDespesaDiaria" class="formulario escondido">
+    <h3>Nova despesa</h3>
+
+    <label>Descrição</label>
+    <input id="descricaoDespesaDiaria" type="text"
+      placeholder="Ex: Abastecimento, padaria..." required>
+
+    <label>Categoria</label>
+    <select id="categoriaDespesaDiaria" required>
+      <option value="">Selecione</option>
+      <option>Alimentação</option>
+      <option>Combustível</option>
+      <option>Mercado</option>
+      <option>Compras</option>
+      <option>Transporte</option>
+      <option>Saúde</option>
+      <option>Lazer</option>
+      <option>Casa</option>
+      <option>Outros</option>
+    </select>
+
+    <label>Valor (R$)</label>
+    <input id="valorDespesaDiaria" type="number"
+      min="0.01" step="0.01" placeholder="Ex: 50,00" required>
+
+    <label>Data</label>
+    <input id="dataDespesaDiaria" type="date" required>
+
+    <label>Forma de pagamento</label>
+    <select id="pagamentoDespesaDiaria" required>
+      <option value="">Selecione</option>
+      <option>Dinheiro</option>
+      <option>Pix</option>
+      <option>Cartão de débito</option>
+      <option>Cartão de crédito</option>
+    </select>
+
+    <button class="botao-salvar" type="submit">Salvar despesa</button>
+    <button class="botao-cancelar" type="button"
+      onclick="fecharFormDespesaDiaria()">Cancelar</button>
+  </form>
+
+  <h3>Histórico de despesas</h3>
+  <div id="listaDespesasDiarias"></div>
+</section>
 <script src="js/app.js"></script>
 <script src="js/cofres.js"></script>
+<script src="js/despesas-diarias.js"></script>
 </body>
 </html>
