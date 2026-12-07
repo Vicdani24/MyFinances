@@ -41,6 +41,16 @@
     <span class="seta">›</span>
   </button>
 
+
+  <button class="atalho" onclick="abrirCofres()">
+    <span class="icone">🔐</span>
+    <span>
+      <strong>Cofres</strong>
+      <small>Organize seu dinheiro guardado</small>
+    </span>
+    <span class="seta">›</span>
+  </button>
+
 </main>
 
 <section id="telaDespesas" class="secao escondido">
@@ -131,6 +141,77 @@
   <div id="listaCartoes"></div>
 </section>
 
+
+<section id="telaCofres" class="secao escondido">
+  <button class="voltar" onclick="voltarInicio()">← Voltar</button>
+  <h2>Meus Cofres</h2>
+  <p class="subtitulo">Cada objetivo com seu próprio saldo.</p>
+
+  <div class="total">
+    <small>Total guardado em todos os cofres</small>
+    <strong id="totalCofres">R$ 0,00</strong>
+  </div>
+
+  <button class="botao-adicionar" onclick="mostrarNovoCofre()">
+    + Criar novo cofre
+  </button>
+
+  <form id="formNovoCofre" class="formulario escondido">
+    <label>Nome do cofre</label>
+    <input id="nomeCofre" type="text"
+      placeholder="Ex: Reserva de emergência" required>
+    <button class="botao-salvar" type="submit">Criar cofre</button>
+    <button class="botao-cancelar" type="button"
+      onclick="fecharNovoCofre()">Cancelar</button>
+  </form>
+
+  <div id="listaCofres"></div>
+
+  <div id="detalheCofre" class="escondido">
+    <button class="voltar" onclick="voltarListaCofres()">← Meus cofres</button>
+    <h2 id="tituloCofre"></h2>
+
+    <div class="total">
+      <small>Saldo atual</small>
+      <strong id="saldoCofre">R$ 0,00</strong>
+    </div>
+
+    <button class="botao-adicionar" onclick="mostrarMovimento('entrada')">
+      + Adicionar dinheiro
+    </button>
+
+    <button class="botao-cancelar" style="margin-bottom:20px"
+      onclick="mostrarMovimento('saida')">
+      − Retirar dinheiro
+    </button>
+
+    <form id="formMovimento" class="formulario escondido">
+      <h3 id="tituloMovimento"></h3>
+      <label>Valor (R$)</label>
+      <input id="valorMovimento" type="number" min="0.01"
+        step="0.01" placeholder="Ex: 100,00" required>
+
+      <label>Descrição</label>
+      <input id="descricaoMovimento" type="text"
+        placeholder="Ex: Dinheiro guardado" required>
+
+      <label>Data</label>
+      <input id="dataMovimento" type="date" required>
+
+      <button class="botao-salvar" type="submit">Confirmar movimentação</button>
+      <button class="botao-cancelar" type="button"
+        onclick="fecharMovimento()">Cancelar</button>
+    </form>
+
+    <h3>Histórico de movimentações</h3>
+    <div id="historicoCofre"></div>
+
+    <button class="excluir" style="margin-top:20px"
+      onclick="excluirCofre()">Excluir este cofre</button>
+  </div>
+</section>
+
 <script src="js/app.js"></script>
+<script src="js/cofres.js"></script>
 </body>
 </html>
